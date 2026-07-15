@@ -16,6 +16,9 @@
   --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+  --content-max-width: 1440px;
+  --card-min-width: 230px;
+
   display: block;
   font-family: var(--font-display);
   color: var(--color-text);
@@ -24,7 +27,8 @@
 .tracker {
   background: radial-gradient(circle at 15% 0%, var(--color-bg-start) 0%, var(--color-bg-mid) 45%, var(--color-bg-end) 100%);
   min-height: 100%;
-  padding: 28px 20px 30px;
+  padding: 28px 20px 60px;
+  box-sizing: border-box;
 }
 
 .tracker *,
@@ -41,7 +45,7 @@
   gap: 24px;
   align-items: center;
   justify-content: space-between;
-  max-width: 1040px;
+  max-width: var(--content-max-width);
   margin: 0 auto 28px;
 }
 
@@ -102,7 +106,7 @@
 /* ---------- Category tabs ---------- */
 
 .tracker__tabs {
-  max-width: 1040px;
+  max-width: var(--content-max-width);
   margin: 0 auto 18px;
   display: flex;
   gap: 10px;
@@ -147,7 +151,7 @@
 /* ---------- Filters ---------- */
 
 .tracker__controls {
-  max-width: 1040px;
+  max-width: var(--content-max-width);
   margin: 0 auto 18px;
   display: flex;
   gap: 10px;
@@ -188,10 +192,10 @@
 /* ---------- Item grid ---------- */
 
 .tracker__grid {
-  max-width: 1040px;
+  max-width: var(--content-max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
   gap: 10px;
 }
 
@@ -283,7 +287,7 @@
 }
 
 .tracker__footnote {
-  max-width: 1040px;
+  max-width: var(--content-max-width);
   margin: 34px auto 0;
   text-align: center;
   font-size: 11.5px;
