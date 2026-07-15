@@ -1,0 +1,309 @@
+:host {
+  --color-bg-start: #2a2016;
+  --color-bg-mid: #171310;
+  --color-bg-end: #100d0a;
+  --color-panel: #1c1710;
+  --color-panel-alt: #1a1510;
+  --color-panel-done: #241d13;
+  --color-border: #3a3021;
+  --color-border-done: #c1552c66;
+  --color-accent: #c1552c;
+  --color-text: #ece2cc;
+  --color-text-dim: #a99b81;
+  --color-text-faint: #8a7a63;
+  --color-on-accent: #1a1109;
+
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  display: block;
+  font-family: var(--font-display);
+  color: var(--color-text);
+}
+
+.tracker {
+  background: radial-gradient(circle at 15% 0%, var(--color-bg-start) 0%, var(--color-bg-mid) 45%, var(--color-bg-end) 100%);
+  min-height: 100%;
+  padding: 28px 20px 30px;
+}
+
+.tracker *,
+.tracker *::before,
+.tracker *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.tracker__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto 28px;
+}
+
+.tracker__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.tracker__title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #f2e9d8;
+}
+
+.tracker__subtitle {
+  font-size: 13.5px;
+  color: var(--color-text-dim);
+  margin: 4px 0 0;
+  font-family: var(--font-ui);
+}
+
+.tracker__ring-track {
+  fill: none;
+  stroke: #3a3021;
+  stroke-width: 7;
+}
+
+.tracker__ring-progress {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 43px 43px;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.tracker__ring-percent {
+  fill: #f2e9d8;
+  font-size: 20px;
+  font-family: var(--font-display);
+}
+
+.tracker__ring-count {
+  fill: var(--color-text-faint);
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-family: var(--font-ui);
+}
+
+/* ---------- Category tabs ---------- */
+
+.tracker__tabs {
+  max-width: 1040px;
+  margin: 0 auto 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tracker__tab {
+  background: var(--color-panel);
+  color: #c9b998;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.tracker__tab--active {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.tracker__tab-glyph {
+  font-size: 14px;
+}
+
+.tracker__tab-count {
+  font-size: 11px;
+  opacity: 0.75;
+  background: rgba(0, 0, 0, 0.19);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+/* ---------- Filters ---------- */
+
+.tracker__controls {
+  max-width: 1040px;
+  margin: 0 auto 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tracker__input,
+.tracker__select {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.tracker__select {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+}
+
+.tracker__input--search {
+  flex: 1 1 220px;
+}
+
+.tracker__checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-dim);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ---------- Item grid ---------- */
+
+.tracker__grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.tracker__card {
+  background: var(--color-panel-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tracker__card--done {
+  background: var(--color-panel-done);
+  border-color: var(--color-border-done);
+}
+
+.tracker__checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid #5a4d38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracker__checkbox--checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.tracker__checkbox svg path {
+  stroke: var(--color-on-accent);
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tracker__card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tracker__card-name {
+  font-size: 14.5px;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tracker__card-name--done {
+  color: #e7d4b3;
+  text-decoration: line-through;
+  text-decoration-color: rgba(193, 85, 44, 0.53);
+}
+
+.tracker__card-category {
+  font-size: 11px;
+  color: var(--color-text-faint);
+  font-family: var(--font-ui);
+  margin-top: 2px;
+}
+
+.tracker__tier-badge {
+  font-size: 11px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--color-on-accent);
+  border-radius: 5px;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
+
+/* ---------- Empty state & footnote ---------- */
+
+.tracker__empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--color-text-faint);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.tracker__footnote {
+  max-width: 1040px;
+  margin: 34px auto 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: #5a4d38;
+  font-family: var(--font-ui);
+}
+
+/* ---------- Focus visibility ---------- */
+
+.tracker input:focus-visible,
+.tracker select:focus-visible,
+.tracker button:focus-visible,
+.tracker .tracker__card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracker__ring-progress,
+  .tracker__card {
+    transition: none;
+  }
+}
