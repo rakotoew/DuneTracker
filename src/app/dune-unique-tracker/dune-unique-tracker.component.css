@@ -125,7 +125,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-ui);
-  font-weight: 500;
+  font-weight: 600;
   transition: all 0.15s ease;
 }
 
@@ -292,6 +292,15 @@
   margin: 34px auto 0;
   text-align: center;
   font-size: 13px;
+  color: #5a4d38;
+  font-family: var(--font-ui);
+}
+
+.tracker__credits {
+  max-width: var(--content-max-width);
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 16px;
   color: #5a4d38;
   font-family: var(--font-ui);
 }
