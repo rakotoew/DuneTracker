@@ -256,8 +256,8 @@
 .tracker__card-name--done {
   color: #e7d4b3;
   text-decoration: line-through;
-  text-decoration-color: rgba(193, 85, 44, 0.80);
-  text-decoration-thickness: 2px;
+  text-decoration-color: #e7d4b3;
+  text-decoration-thickness: 1px;
 }
 
 .tracker__card-category {
