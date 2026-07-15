@@ -21,12 +21,12 @@ export const CATEGORIES: readonly CategoryConfig[] = [
 ];
 
 export const TIER_COLORS: Record<number, string> = {
-  1: '#8a7a63',
-  2: '#8f8452',
-  3: '#8f9a4f',
-  4: '#c98a3f',
-  5: '#c1552c',
-  6: '#a3312f',
+  1: '#e6d6f5',
+  2: '#cfb0ec',
+  3: '#b184e0',
+  4: '#9058d2',
+  5: '#6f36ad',
+  6: '#4a1d80',
 };
 
 export function tierColor(tier: number): string {
