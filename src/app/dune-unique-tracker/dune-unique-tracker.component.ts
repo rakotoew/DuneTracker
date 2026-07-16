@@ -77,7 +77,7 @@ export class DuneUniqueTrackerComponent implements OnInit {
 
   get overallPercent(): number {
     const { total, done } = this.overallStat;
-    return total ? Math.round((done / total) * 100) : 0;
+    return total ? Math.floor((done / total) * 100) : 0;
   }
 
   get ringOffset(): number {
