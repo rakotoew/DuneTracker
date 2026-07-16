@@ -7,6 +7,7 @@ import {
   AugmentCategory,
   AugmentCategoryConfig,
   AugmentItem,
+  augmentCategoryColor,
 } from './augment-item.model';
 import { AUGMENT_ITEMS } from './augment-item.data';
 import { AugmentTrackerStorageService, ObtainedMap } from './augment-tracker-storage.service';
@@ -26,9 +27,9 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './dune-augment-tracker.html',
-  styleUrls: ['./dune-augment-tracker.css', '../tracker-theme.css'],
+  styleUrls: ['../tracker-theme.css', './dune-augment-tracker.css'],
 })
-export class DuneAugmentTracker implements OnInit {
+export class DuneAugmentTrackerComponent implements OnInit {
   readonly items: ReadonlyArray<AugmentItem> = AUGMENT_ITEMS;
   readonly categories: ReadonlyArray<AugmentCategoryConfig> = AUGMENT_CATEGORIES;
   readonly ringRadius = RING_RADIUS;
@@ -107,6 +108,10 @@ export class DuneAugmentTracker implements OnInit {
 
   categoryLabel(category: AugmentCategory): string {
     return this.categories.find((c) => c.key === category)?.label ?? category;
+  }
+
+  categoryColor(category: AugmentCategory): string {
+    return augmentCategoryColor(category);
   }
 
   trackByItemId(_index: number, item: AugmentItem): string {

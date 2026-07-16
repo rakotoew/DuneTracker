@@ -248,6 +248,17 @@
   color: var(--color-text-faint);
   font-family: var(--font-ui);
   margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tracker__category-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 /* ---------- Empty state & footnote ---------- */
