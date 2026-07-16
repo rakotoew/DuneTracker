@@ -14,6 +14,7 @@ import {
   ObtainedMap,
   UniqueTrackerStorageService,
 } from './unique-tracker-storage.service';
+import { RouterLink } from '@angular/router';
 
 type CategoryFilter = UniqueCategory | 'all';
 
@@ -29,7 +30,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 @Component({
   selector: 'app-dune-unique-tracker',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './dune-unique-tracker.component.html',
   styleUrls: ['./dune-unique-tracker.component.css', '../tracker-theme.css'],
 })
@@ -71,7 +72,7 @@ export class DuneUniqueTrackerComponent implements OnInit {
         total: acc.total + 1,
         done: acc.done + (this.obtained[item.id] ? 1 : 0),
       }),
-      { total: 0, done: 0 }
+      { total: 0, done: 0 },
     );
   }
 
@@ -96,7 +97,7 @@ export class DuneUniqueTrackerComponent implements OnInit {
           done: acc.done + (this.obtained[item.id] ? 1 : 0),
         };
       },
-      { total: 0, done: 0 }
+      { total: 0, done: 0 },
     );
   }
 

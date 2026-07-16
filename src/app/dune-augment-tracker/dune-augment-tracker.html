@@ -4,8 +4,8 @@
     <div>
       <div class="header__nav">
         <div class="tracker__eyebrow">Imperial Registry &middot; Arrakis</div>
-        <a class="tracker__eyebrow-link" href="/">UNIQUES</a>
-        <a class="tracker__eyebrow-link" href="/augments">AUGMENTATIONS</a>
+        <a class="tracker__eyebrow-link" routerLink="/uniques">UNIQUES</a>
+        <a class="tracker__eyebrow-link" routerLink="/augments">AUGMENTATIONS</a>
       </div>
       <h1 class="tracker__title">Augmentations</h1>
       <p class="tracker__subtitle">Track every Augmentation you've obtained across Dune: Awakening.</p>
@@ -104,8 +104,8 @@
   </ng-template>
 
   <p class="tracker__footnote">
-    Armor, Melee, and Generic are complete lists. Ranged may be missing a few
-    entries past &ldquo;J&rdquo; alphabetically &mdash; extend
-    <code>augment-items.data.ts</code> if you spot gaps. Your checklist is saved automatically.
+    Data come from <a href="https://dune.gaming.tools/items/augment"> Dune Gaming tools</a>.
+    <br>Progress are saved locally in your browser
   </p>
+  <p class="tracker__credits">&copy; IKA - All rights reserved</p>
 </div>

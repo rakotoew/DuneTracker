@@ -11,6 +11,7 @@ import {
 } from './augment-item.model';
 import { AUGMENT_ITEMS } from './augment-item.data';
 import { AugmentTrackerStorageService, ObtainedMap } from './augment-tracker-storage.service';
+import { RouterLink } from '@angular/router';
 
 type CategoryFilter = AugmentCategory | 'all';
 
@@ -25,7 +26,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 @Component({
   selector: 'app-dune-augment-tracker',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './dune-augment-tracker.html',
   styleUrls: ['../tracker-theme.css', './dune-augment-tracker.css'],
 })
