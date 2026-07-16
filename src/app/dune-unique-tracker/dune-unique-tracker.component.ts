@@ -31,7 +31,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './dune-unique-tracker.component.html',
-  styleUrls: ['./dune-unique-tracker.component.css'],
+  styleUrls: ['./dune-unique-tracker.component.css', '../tracker-theme.css'],
 })
 export class DuneUniqueTrackerComponent implements OnInit {
   readonly items: ReadonlyArray<UniqueItem> = UNIQUE_ITEMS;
