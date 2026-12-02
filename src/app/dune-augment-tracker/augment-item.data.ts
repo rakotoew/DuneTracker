@@ -178,8 +178,8 @@ function slugify(name: string): string {
 }
 
 export const AUGMENT_ITEMS: ReadonlyArray<AugmentItem> = RAW_ITEMS.map(
-  ([name, category], index) => ({
-    id: `seed-${index}-${slugify(name)}`,
+  ([name, category]) => ({
+    id: slugify(name),
     name,
     category,
   }),

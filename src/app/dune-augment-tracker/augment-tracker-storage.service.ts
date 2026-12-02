@@ -19,8 +19,6 @@ export class AugmentTrackerStorageService {
     try {
       localStorage.setItem(this.storageKey, JSON.stringify(obtained));
     } catch {
-      // Storage can fail (quota, private browsing, etc.) — fail silently,
-      // the in-memory state still works for the current session.
     }
   }
 }

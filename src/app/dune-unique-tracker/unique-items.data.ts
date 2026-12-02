@@ -479,8 +479,8 @@ function slugify(name: string): string {
 }
 
 export const UNIQUE_ITEMS: ReadonlyArray<UniqueItem> = RAW_ITEMS.map(
-  ([name, category, tier], index) => ({
-    id: `seed-${index}-${slugify(name)}`,
+  ([name, category, tier]) => ({
+    id: slugify(name),
     name,
     category,
     tier,
