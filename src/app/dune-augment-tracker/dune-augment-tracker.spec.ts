@@ -1,17 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import { DuneAugmentTracker } from './dune-augment-tracker';
+import { DuneAugmentTrackerComponent } from './dune-augment-tracker';
 
-describe('DuneAugmentTracker', () => {
-  let component: DuneAugmentTracker;
-  let fixture: ComponentFixture<DuneAugmentTracker>;
+describe('DuneAugmentTrackerComponent', () => {
+  let component: DuneAugmentTrackerComponent;
+  let fixture: ComponentFixture<DuneAugmentTrackerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DuneAugmentTracker],
+      imports: [DuneAugmentTrackerComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DuneAugmentTracker);
+    fixture = TestBed.createComponent(DuneAugmentTrackerComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
