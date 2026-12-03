@@ -332,7 +332,7 @@ const RAW_ITEMS: ReadonlyArray<[string, UniqueCategory, number]> = [
   ["Villari's Stillsuit Garment", 'garment', 6],
   ["Villari's Stillsuit Gloves", 'garment', 6],
   ["Villari's Stillsuit Mask", 'garment', 6],
-  ["Wayfinder Helm", 'garment', 5],
+  ["Wayfinder Helm t5", 'garment', 5],
   ["Wayfinder Helm", 'garment', 6],
   ["Yueh's Reaper Gloves", 'garment', 6],
 
