@@ -1,15 +1,13 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 
 import {
   CATEGORIES,
   UniqueCategory,
   UniqueItem,
-  tierColor,
+  TIER_COLORS,
 } from './unique-item.model';
 import { UNIQUE_ITEMS } from './unique-items.data';
+import { TrackerViewComponent, TrackerViewModel } from '../tracker-general-component/tracker-view.component';
 import { TrackerBaseComponent } from '../tracker.service';
 
 const TIERS = [1, 2, 3, 4, 5, 6] as const;
@@ -17,15 +15,15 @@ const TIERS = [1, 2, 3, 4, 5, 6] as const;
 @Component({
   selector: 'app-dune-unique-tracker',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [TrackerViewComponent],
   templateUrl: './dune-unique-tracker.component.html',
-  styleUrls: ['./dune-unique-tracker.component.css', '../tracker-theme.css'],
 })
 export class DuneUniqueTrackerComponent
   extends TrackerBaseComponent<UniqueItem, UniqueCategory>
   implements OnInit
 {
   readonly tiers = TIERS;
+  readonly tierColors = TIER_COLORS;
   tierFilter: number | 'all' = 'all';
 
   constructor() {
@@ -36,8 +34,7 @@ export class DuneUniqueTrackerComponent
     return this.tierFilter === 'all' || item.tier === this.tierFilter;
   }
 
-  tierColor(tier: number): string {
-    return tierColor(tier);
+  get trackerView(): TrackerViewModel {
+    return this;
   }
-
 }

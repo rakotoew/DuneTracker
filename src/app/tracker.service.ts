@@ -28,7 +28,7 @@ export abstract class TrackerBaseComponent<
   readonly ringCircumference = 2 * Math.PI * this.ringRadius;
 
   obtained: ObtainedMap = {};
-  activeCategory: Category | 'all' = 'all';
+  activeCategory: string = 'all';
   query = '';
   hideObtained = false;
 
@@ -77,7 +77,7 @@ export abstract class TrackerBaseComponent<
     return this.ringCircumference * (1 - this.overallPercent / 100);
   }
 
-  statFor(category: Category | 'all'): CategoryStat {
+  statFor(category: string): CategoryStat {
     if (category === 'all') {
       return this.overallStat;
     }
@@ -93,24 +93,24 @@ export abstract class TrackerBaseComponent<
     );
   }
 
-  isObtained(item: Item): boolean {
+  isObtained(item: TrackerItem<Category>): boolean {
     return this.obtained[item.id];
   }
 
-  toggleObtained(item: Item): void {
+  toggleObtained(item: TrackerItem<Category>): void {
     this.obtained = { ...this.obtained, [item.id]: !this.obtained[item.id] };
     this.storage.save(this.storageKey, this.obtained);
   }
 
-  setCategory(category: Category | 'all'): void {
+  setCategory(category: string): void {
     this.activeCategory = category;
   }
 
-  categoryLabel(category: Category): string {
+  categoryLabel(category: string): string {
     return this.categories.find((item) => item.key === category)?.label ?? category;
   }
 
-  trackByItemId(_index: number, item: Item): string {
+  trackByItemId(_index: number, item: TrackerItem<Category>): string {
     return item.id;
   }
 }

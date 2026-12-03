@@ -310,3 +310,17 @@
     transition: none;
   }
 }
+
+.tracker__card-category {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tracker__category-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

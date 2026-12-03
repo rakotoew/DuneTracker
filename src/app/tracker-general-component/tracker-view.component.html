@@ -1,0 +1,136 @@
+<div class="tracker">
+  <header class="tracker__header">
+    <div>
+      <div class="header__nav">
+        <div class="tracker__eyebrow">Imperial Registry &middot; Arrakis</div>
+        <a class="tracker__eyebrow-link" routerLink="/uniques">UNIQUES</a>
+        <a class="tracker__eyebrow-link" routerLink="/augments">AUGMENTATIONS</a>
+      </div>
+      <h1 class="tracker__title">{{ title }}</h1>
+      <p class="tracker__subtitle">{{ subtitle }}</p>
+    </div>
+
+    <svg class="tracker__ring" width="86" height="86" viewBox="0 0 86 86">
+      <circle class="tracker__ring-track" cx="43" cy="43" [attr.r]="tracker.ringRadius" />
+      <circle
+        class="tracker__ring-progress"
+        cx="43"
+        cy="43"
+        [attr.r]="tracker.ringRadius"
+        [attr.stroke-dasharray]="tracker.ringCircumference"
+        [attr.stroke-dashoffset]="tracker.ringOffset"
+      />
+      <text class="tracker__ring-percent" x="43" y="40" text-anchor="middle">
+        {{ tracker.overallPercent }}%
+      </text>
+      <text class="tracker__ring-count" x="43" y="56" text-anchor="middle">
+        {{ tracker.overallStat.done }}/{{ tracker.overallStat.total }}
+      </text>
+    </svg>
+  </header>
+
+  <nav class="tracker__tabs">
+    <button
+      type="button"
+      class="tracker__tab"
+      [class.tracker__tab--active]="tracker.activeCategory === 'all'"
+      (click)="tracker.setCategory('all')"
+    >
+      <span class="tracker__tab-glyph">&#9670;</span>
+      All
+      <span class="tracker__tab-count">
+        {{ tracker.statFor('all').done }}/{{ tracker.statFor('all').total }}
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="tracker__tab"
+      *ngFor="let category of tracker.categories"
+      [class.tracker__tab--active]="tracker.activeCategory === category.key"
+      (click)="tracker.setCategory(category.key)"
+    >
+      <span class="tracker__tab-glyph">{{ category.glyph }}</span>
+      {{ category.label }}
+      <span class="tracker__tab-count">
+        {{ tracker.statFor(category.key).done }}/{{ tracker.statFor(category.key).total }}
+      </span>
+    </button>
+  </nav>
+
+  <div class="tracker__controls">
+    <input
+      class="tracker__input tracker__input--search"
+      type="text"
+      [(ngModel)]="tracker.query"
+      [placeholder]="'Search ' + itemPluralLabel + '…'"
+    />
+
+    <select
+      *ngIf="tracker.tiers?.length"
+      class="tracker__select"
+      [(ngModel)]="tracker.tierFilter"
+    >
+      <option [ngValue]="'all'">All tiers</option>
+      <option *ngFor="let tier of tracker.tiers" [ngValue]="tier">Tier {{ tier }}</option>
+    </select>
+
+    <label class="tracker__checkbox-label">
+      <input type="checkbox" [(ngModel)]="tracker.hideObtained" />
+      Hide obtained
+    </label>
+  </div>
+
+  <div class="tracker__grid" *ngIf="tracker.filteredItems.length; else emptyState">
+    <div
+      class="tracker__card"
+      *ngFor="let item of tracker.filteredItems; trackBy: tracker.trackByItemId"
+      [class.tracker__card--done]="tracker.isObtained(item)"
+      (click)="tracker.toggleObtained(item)"
+    >
+      <span
+        class="tracker__checkbox"
+        [class.tracker__checkbox--checked]="tracker.isObtained(item)"
+      >
+        <svg *ngIf="tracker.isObtained(item)" width="12" height="12" viewBox="0 0 12 12">
+          <path d="M2 6.2 L4.8 9 L10 3" />
+        </svg>
+      </span>
+
+      <div class="tracker__card-body">
+        <div
+          class="tracker__card-name"
+          [class.tracker__card-name--done]="tracker.isObtained(item)"
+        >
+          {{ item.name }}
+        </div>
+        <div
+          class="tracker__card-category"
+          [style.color]="categoryColors[item.category] ?? null"
+        >
+          <span
+            *ngIf="categoryColors[item.category] as color"
+            class="tracker__category-dot"
+            [style.background]="color"
+          ></span>
+          {{ tracker.categoryLabel(item.category) }}
+        </div>
+      </div>
+
+      <span
+        *ngIf="item.tier !== undefined"
+        class="tracker__tier-badge"
+        [style.background]="tierColors[item.tier] ?? '#8a7a63'"
+      >
+        T{{ item.tier }}
+      </span>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="tracker__empty">No {{ itemPluralLabel }} match your filters.</div>
+  </ng-template>
+
+  <p class="tracker__footnote"><br />Progress are saved locally in your browser</p>
+  <p class="tracker__credits">&copy; IKA - All rights reserved</p>
+</div>
